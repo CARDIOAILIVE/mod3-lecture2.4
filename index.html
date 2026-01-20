@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 2.4: Cloud Computing for Healthcare AI - CAILP Module 3</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.8; color: #333; background: linear-gradient(135deg, #5BC5F2 0%, #4A90E2 100%); padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 40px; }
+        .header h1 { font-size: 2.2em; margin-bottom: 10px; }
+        .header .meta { font-size: 1.1em; opacity: 0.9; margin-top: 15px; }
+        .content { padding: 40px; }
+        .objectives { background: #E8F6FC; padding: 25px; border-radius: 10px; border-left: 5px solid #5BC5F2; margin-bottom: 30px; }
+        .objectives h2 { color: #1e3c72; margin-bottom: 15px; }
+        .objectives ul { list-style: none; padding-left: 0; }
+        .objectives li { padding: 8px 0 8px 25px; position: relative; }
+        .objectives li:before { content: "→"; position: absolute; left: 0; color: #5BC5F2; font-weight: bold; }
+        .section { margin: 40px 0; }
+        .section h2 { color: #1e3c72; font-size: 1.8em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #5BC5F2; }
+        .section h3 { color: #2a5298; font-size: 1.4em; margin-top: 25px; margin-bottom: 15px; }
+        .section h4 { color: #1e3c72; font-size: 1.2em; margin-top: 20px; margin-bottom: 10px; }
+        .info-box { background: #E8F6FC; border-left: 4px solid #5BC5F2; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .example-box { background: #F0F8F0; border-left: 4px solid #4CAF50; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .warning-box { background: #FFF3E0; border-left: 4px solid #FF9800; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .code-box { background: #F5F5F5; border: 1px solid #ddd; padding: 20px; margin: 20px 0; border-radius: 5px; font-family: 'Courier New', monospace; overflow-x: auto; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        table th { background: #1e3c72; color: white; padding: 15px; text-align: left; }
+        table td { padding: 12px 15px; border-bottom: 1px solid #ddd; }
+        table tr:hover { background: #F5F5F5; }
+        ul, ol { margin-left: 25px; margin-bottom: 15px; }
+        li { margin-bottom: 8px; }
+        .footer { background: #1e3c72; color: white; text-align: center; padding: 20px; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 2px solid #E0E0E0; }
+        .btn { padding: 12px 25px; background: #5BC5F2; color: white; text-decoration: none; border-radius: 5px; font-weight: 600; transition: background 0.3s; }
+        .btn:hover { background: #4A90E2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lecture 2.4: Cloud Computing for Healthcare AI</h1>
+            <div class="meta"><strong>Module 3, Week 2</strong> | Duration: 40 minutes | CAILP</div>
+        </div>
+
+        <div class="content">
+            <div class="objectives">
+                <h2>Learning Objectives</h2>
+                <ul>
+                    <li>Understand cloud architecture for healthcare AI workloads</li>
+                    <li>Compare major cloud providers (AWS, Azure, GCP) for healthcare</li>
+                    <li>Master HIPAA-compliant cloud deployment strategies</li>
+                    <li>Implement scalable ML pipelines in the cloud</li>
+                    <li>Optimize cloud costs for AI training and inference</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>1. Why Cloud for Healthcare AI?</h2>
+                
+                <h3>Key Advantages</h3>
+                <ul>
+                    <li><strong>Scalability:</strong> Handle variable workloads, scale training on-demand</li>
+                    <li><strong>Cost-Effectiveness:</strong> Pay-per-use, no upfront hardware investment</li>
+                    <li><strong>GPU/TPU Access:</strong> High-performance compute for deep learning</li>
+                    <li><strong>Managed Services:</strong> Pre-built ML tools, databases, data pipelines</li>
+                    <li><strong>Global Reach:</strong> Deploy models across multiple regions</li>
+                    <li><strong>Compliance:</strong> HIPAA-eligible infrastructure, BAAs available</li>
+                </ul>
+
+                <h3>Cloud vs. On-Premise</h3>
+                <table>
+                    <tr>
+                        <th>Factor</th>
+                        <th>On-Premise</th>
+                        <th>Cloud</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Initial Cost</strong></td>
+                        <td>High (hardware purchase)</td>
+                        <td>Low (pay-as-you-go)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scalability</strong></td>
+                        <td>Limited, slow to expand</td>
+                        <td>Instant, elastic scaling</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Maintenance</strong></td>
+                        <td>In-house IT team required</td>
+                        <td>Provider manages infrastructure</td>
+                    </tr>
+                    <tr>
+                        <td><strong>GPU Access</strong></td>
+                        <td>Expensive, limited availability</td>
+                        <td>On-demand, multiple GPU types</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Security Control</strong></td>
+                        <td>Full control</td>
+                        <td>Shared responsibility model</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Compliance</strong></td>
+                        <td>Self-managed</td>
+                        <td>Provider certifications (HIPAA, SOC 2)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>2. Major Cloud Providers for Healthcare</h2>
+
+                <h3>AWS (Amazon Web Services)</h3>
+                <div class="info-box">
+                    <strong>Market Leader:</strong> ~32% global market share, most mature healthcare offerings
+                    
+                    <h4>Key Healthcare Services:</h4>
+                    <ul>
+                        <li><strong>AWS HealthLake:</strong> FHIR-native data store for healthcare data</li>
+                        <li><strong>AWS Comprehend Medical:</strong> NLP for extracting medical information</li>
+                        <li><strong>AWS Medical Imaging:</strong> DICOM storage and analysis</li>
+                        <li><strong>SageMaker:</strong> End-to-end ML platform</li>
+                        <li><strong>HIPAA Eligible Services:</strong> 100+ services covered by BAA</li>
+                    </ul>
+                </div>
+
+                <h3>Microsoft Azure</h3>
+                <div class="info-box">
+                    <strong>Enterprise Favorite:</strong> ~23% market share, strong healthcare partnerships
+                    
+                    <h4>Key Healthcare Services:</h4>
+                    <ul>
+                        <li><strong>Azure Health Data Services:</strong> FHIR, DICOM, MedTech services</li>
+                        <li><strong>Azure Text Analytics for Health:</strong> Medical NLP</li>
+                        <li><strong>Azure Machine Learning:</strong> ML platform with AutoML</li>
+                        <li><strong>Azure AI Health Bot:</strong> Pre-built medical conversational AI</li>
+                        <li><strong>Microsoft Cloud for Healthcare:</strong> Industry-specific solutions</li>
+                    </ul>
+                </div>
+
+                <h3>Google Cloud Platform (GCP)</h3>
+                <div class="info-box">
+                    <strong>AI/ML Leader:</strong> ~11% market share, strongest ML capabilities
+                    
+                    <h4>Key Healthcare Services:</h4>
+                    <ul>
+                        <li><strong>Cloud Healthcare API:</strong> FHIR, HL7v2, DICOM managed services</li>
+                        <li><strong>Healthcare Natural Language API:</strong> Medical entity extraction</li>
+                        <li><strong>Vertex AI:</strong> Unified ML platform with pre-trained models</li>
+                        <li><strong>BigQuery:</strong> Petabyte-scale analytics for EHR data</li>
+                        <li><strong>AutoML:</strong> No-code ML model training</li>
+                    </ul>
+                </div>
+
+                <h3>Service Comparison</h3>
+                <table>
+                    <tr>
+                        <th>Service Type</th>
+                        <th>AWS</th>
+                        <th>Azure</th>
+                        <th>GCP</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Compute</strong></td>
+                        <td>EC2</td>
+                        <td>Virtual Machines</td>
+                        <td>Compute Engine</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Managed ML</strong></td>
+                        <td>SageMaker</td>
+                        <td>Azure ML</td>
+                        <td>Vertex AI</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Storage</strong></td>
+                        <td>S3</td>
+                        <td>Blob Storage</td>
+                        <td>Cloud Storage</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Database</strong></td>
+                        <td>RDS, DynamoDB</td>
+                        <td>SQL Database, Cosmos DB</td>
+                        <td>Cloud SQL, Firestore</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Serverless</strong></td>
+                        <td>Lambda</td>
+                        <td>Functions</td>
+                        <td>Cloud Functions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FHIR Service</strong></td>
+                        <td>HealthLake</td>
+                        <td>FHIR Service</td>
+                        <td>Cloud Healthcare API</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>3. HIPAA Compliance in the Cloud</h2>
+
+                <h3>Shared Responsibility Model</h3>
+                <div class="example-box">
+                    <h4>Cloud Provider Responsibilities:</h4>
+                    <ul>
+                        <li>Physical security of data centers</li>
+                        <li>Infrastructure security (network, servers)</li>
+                        <li>Service availability and redundancy</li>
+                        <li>Compliance certifications (HIPAA, SOC 2, HITRUST)</li>
+                    </ul>
+                    
+                    <h4>Your Responsibilities:</h4>
+                    <ul>
+                        <li>Data encryption (at rest and in transit)</li>
+                        <li>Access controls and authentication</li>
+                        <li>Audit logging and monitoring</li>
+                        <li>Data backup and disaster recovery</li>
+                        <li>Proper configuration of cloud services</li>
+                    </ul>
+                </div>
+
+                <h3>HIPAA Requirements Checklist</h3>
+                <table>
+                    <tr>
+                        <th>Requirement</th>
+                        <th>Implementation</th>
+                        <th>Cloud Tools</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Business Associate Agreement (BAA)</strong></td>
+                        <td>Sign BAA with cloud provider</td>
+                        <td>All major providers offer BAAs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Encryption at Rest</strong></td>
+                        <td>Encrypt all PHI storage</td>
+                        <td>AWS KMS, Azure Key Vault, GCP KMS</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Encryption in Transit</strong></td>
+                        <td>Use TLS/HTTPS for all transfers</td>
+                        <td>Load balancers, API Gateway</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Access Controls</strong></td>
+                        <td>Implement least-privilege IAM</td>
+                        <td>IAM roles, Azure AD, GCP IAM</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Audit Logging</strong></td>
+                        <td>Log all PHI access</td>
+                        <td>CloudTrail, Azure Monitor, Cloud Audit Logs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data Backup</strong></td>
+                        <td>Regular automated backups</td>
+                        <td>AWS Backup, Azure Backup, GCP snapshots</td>
+                    </tr>
+                </table>
+
+                <div class="warning-box">
+                    <strong>Critical:</strong> Not all cloud services are HIPAA-eligible. Always verify:
+                    <ul>
+                        <li>Service is explicitly listed in provider's BAA</li>
+                        <li>Proper encryption is enabled</li>
+                        <li>Access logs are configured</li>
+                        <li>Region selection complies with data residency requirements</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>4. Cloud Architecture for Healthcare AI</h2>
+
+                <h3>Reference Architecture: AI Model Training Pipeline</h3>
+                <div class="code-box">
+┌─────────────────────┐
+│   Data Sources      │
+│ - EHR (FHIR API)    │
+│ - PACS (DICOM)      │
+│ - Research DBs      │
+└──────┬──────────────┘
+       │
+       ▼
+┌─────────────────────┐
+│  Data Ingestion     │
+│ - Lambda/Functions  │
+│ - Event-driven      │
+└──────┬──────────────┘
+       │
+       ▼
+┌─────────────────────┐
+│   Data Lake         │
+│ - S3/Blob/GCS       │
+│ - Raw data storage  │
+└──────┬──────────────┘
+       │
+       ▼
+┌─────────────────────┐
+│  ETL Pipeline       │
+│ - Glue/Data Factory │
+│ - Dataflow          │
+└──────┬──────────────┘
+       │
+       ▼
+┌─────────────────────┐
+│ Feature Store       │
+│ - SageMaker Feature │
+│   Store / Vertex AI │
+└──────┬──────────────┘
+       │
+       ▼
+┌─────────────────────┐
+│  Model Training     │
+│ - GPU instances     │
+│ - Distributed       │
+└──────┬──────────────┘
+       │
+       ▼
+┌─────────────────────┐
+│  Model Registry     │
+│ - Versioning        │
+│ - Metadata          │
+└──────┬──────────────┘
+       │
+       ▼
+┌─────────────────────┐
+│  Model Deployment   │
+│ - REST API endpoint │
+│ - Auto-scaling      │
+└─────────────────────┘
+                </div>
+
+                <h3>AWS Example: SageMaker Training Pipeline</h3>
+                <div class="code-box">
+import boto3
+import sagemaker
+from sagemaker.pytorch import PyTorch
+
+# Initialize SageMaker session
+sess = sagemaker.Session()
+role = 'arn:aws:iam::123456789012:role/SageMakerRole'
+
+# Define training job
+estimator = PyTorch(
+    entry_point='train.py',
+    role=role,
+    instance_type='ml.p3.2xlarge',  # GPU instance
+    instance_count=1,
+    framework_version='2.0',
+    py_version='py310',
+    hyperparameters={
+        'epochs': 50,
+        'batch-size': 32,
+        'learning-rate': 0.001
+    },
+    # HIPAA: Encrypt training data
+    encrypt_inter_container_traffic=True,
+    # HIPAA: Enable network isolation
+    enable_network_isolation=True,
+    # HIPAA: Use KMS encryption
+    output_kms_key='arn:aws:kms:us-east-1:123456789012:key/...'
+)
+
+# Train model
+estimator.fit({
+    'training': 's3://my-hipaa-bucket/training-data/',
+    'validation': 's3://my-hipaa-bucket/validation-data/'
+})
+
+# Deploy model
+predictor = estimator.deploy(
+    instance_type='ml.m5.large',
+    initial_instance_count=2,
+    # HIPAA: Encrypt endpoint data
+    kms_key_id='arn:aws:kms:us-east-1:123456789012:key/...'
+)
+                </div>
+
+                <h3>Azure Example: Azure Machine Learning Pipeline</h3>
+                <div class="code-box">
+from azureml.core import Workspace, Experiment, Environment
+from azureml.core.compute import AmlCompute
+from azureml.pipeline.core import Pipeline
+from azureml.pipeline.steps import PythonScriptStep
+
+# Connect to workspace
+ws = Workspace.from_config()
+
+# Create compute cluster
+compute_config = AmlCompute.provisioning_configuration(
+    vm_size='Standard_NC6',  # GPU VM
+    min_nodes=0,
+    max_nodes=4
+)
+compute_target = AmlCompute.create(ws, 'gpu-cluster', compute_config)
+
+# Define environment
+env = Environment.from_conda_specification(
+    name='pytorch-env',
+    file_path='environment.yml'
+)
+
+# Create training step
+train_step = PythonScriptStep(
+    script_name='train.py',
+    arguments=['--epochs', 50],
+    compute_target=compute_target,
+    environment=env,
+    source_directory='./src'
+)
+
+# Create pipeline
+pipeline = Pipeline(workspace=ws, steps=[train_step])
+
+# Run experiment
+experiment = Experiment(ws, 'ecg-classification')
+run = experiment.submit(pipeline)
+run.wait_for_completion(show_output=True)
+                </div>
+
+                <h3>GCP Example: Vertex AI Training</h3>
+                <div class="code-box">
+from google.cloud import aiplatform
+
+# Initialize Vertex AI
+aiplatform.init(
+    project='my-healthcare-project',
+    location='us-central1',
+    staging_bucket='gs://my-ml-bucket'
+)
+
+# Create custom training job
+job = aiplatform.CustomTrainingJob(
+    display_name='chest-xray-classifier',
+    script_path='train.py',
+    container_uri='gcr.io/cloud-aiplatform/training/pytorch-gpu.1-13:latest',
+    requirements=['torchvision', 'pandas', 'pydicom'],
+    model_serving_container_image_uri='gcr.io/cloud-aiplatform/prediction/pytorch-gpu.1-13:latest'
+)
+
+# Run training
+model = job.run(
+    dataset=my_dataset,
+    replica_count=1,
+    machine_type='n1-standard-8',
+    accelerator_type='NVIDIA_TESLA_T4',
+    accelerator_count=1,
+    # HIPAA: Enable encryption
+    encryption_spec_key_name='projects/my-project/locations/us-central1/keyRings/my-ring/cryptoKeys/my-key'
+)
+
+# Deploy endpoint
+endpoint = model.deploy(
+    deployed_model_display_name='xray-v1',
+    machine_type='n1-standard-4',
+    min_replica_count=1,
+    max_replica_count=5
+)
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>5. Cost Optimization Strategies</h2>
+
+                <h3>Compute Cost Optimization</h3>
+                <table>
+                    <tr>
+                        <th>Strategy</th>
+                        <th>Savings</th>
+                        <th>Use Case</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Spot/Preemptible Instances</strong></td>
+                        <td>70-90%</td>
+                        <td>Training (fault-tolerant workloads)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reserved Instances</strong></td>
+                        <td>30-75%</td>
+                        <td>Predictable, long-running inference</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Auto-Scaling</strong></td>
+                        <td>40-60%</td>
+                        <td>Variable workloads (scale to zero)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Right-Sizing</strong></td>
+                        <td>20-40%</td>
+                        <td>Match instance to actual resource needs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Serverless</strong></td>
+                        <td>Variable</td>
+                        <td>Sporadic inference requests</td>
+                    </tr>
+                </table>
+
+                <h3>Storage Cost Optimization</h3>
+                <div class="example-box">
+                    <h4>Tiered Storage Strategy:</h4>
+                    <ul>
+                        <li><strong>Hot Tier:</strong> Frequently accessed data (training sets, active models)</li>
+                        <li><strong>Cool Tier:</strong> Infrequently accessed (older models, validation sets) - 50% cheaper</li>
+                        <li><strong>Archive Tier:</strong> Long-term retention (compliance, backups) - 90% cheaper</li>
+                    </ul>
+                </div>
+
+                <div class="code-box">
+# AWS S3 Lifecycle Policy Example
+lifecycle_policy = {
+    "Rules": [
+        {
+            "Id": "MoveToIA",
+            "Status": "Enabled",
+            "Transitions": [
+                {
+                    "Days": 30,
+                    "StorageClass": "STANDARD_IA"  # Move to Infrequent Access after 30 days
+                },
+                {
+                    "Days": 90,
+                    "StorageClass": "GLACIER"  # Archive after 90 days
+                }
+            ]
+        }
+    ]
+}
+
+s3 = boto3.client('s3')
+s3.put_bucket_lifecycle_configuration(
+    Bucket='my-ml-datasets',
+    LifecycleConfiguration=lifecycle_policy
+)
+                </div>
+
+                <h3>Cost Monitoring</h3>
+                <div class="code-box">
+# AWS Cost Explorer API Example
+import boto3
+from datetime import datetime, timedelta
+
+ce = boto3.client('ce')
+
+# Get cost by service for last 30 days
+response = ce.get_cost_and_usage(
+    TimePeriod={
+        'Start': (datetime.now() - timedelta(days=30)).strftime('%Y-%m-%d'),
+        'End': datetime.now().strftime('%Y-%m-%d')
+    },
+    Granularity='DAILY',
+    Metrics=['UnblendedCost'],
+    GroupBy=[
+        {'Type': 'DIMENSION', 'Key': 'SERVICE'}
+    ]
+)
+
+# Analyze costs
+for result in response['ResultsByTime']:
+    date = result['TimePeriod']['Start']
+    for group in result['Groups']:
+        service = group['Keys'][0]
+        cost = float(group['Metrics']['UnblendedCost']['Amount'])
+        print(f"{date} - {service}: ${cost:.2f}")
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>6. Production Deployment Best Practices</h2>
+
+                <h3>High Availability Architecture</h3>
+                <div class="example-box">
+                    <h4>Key Components:</h4>
+                    <ul>
+                        <li><strong>Multi-AZ Deployment:</strong> Replicate across availability zones</li>
+                        <li><strong>Load Balancing:</strong> Distribute traffic across instances</li>
+                        <li><strong>Auto-Scaling:</strong> Scale based on demand</li>
+                        <li><strong>Health Checks:</strong> Automatic failover for unhealthy instances</li>
+                        <li><strong>Disaster Recovery:</strong> Cross-region backup</li>
+                    </ul>
+                </div>
+
+                <h3>CI/CD for ML Models</h3>
+                <div class="code-box">
+# Example: GitHub Actions for Model Deployment
+
+name: Deploy ML Model
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  train-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      
+      - name: Set up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.10'
+      
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      
+      - name: Run tests
+        run: pytest tests/
+      
+      - name: Train model
+        run: python train.py
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      
+      - name: Validate model performance
+        run: python validate.py
+      
+      - name: Deploy to SageMaker
+        if: success()
+        run: python deploy.py
+                </div>
+
+                <h3>Monitoring and Logging</h3>
+                <div class="code-box">
+# Example: CloudWatch Metrics for Model Endpoint
+
+import boto3
+
+cloudwatch = boto3.client('cloudwatch')
+
+# Put custom metric
+cloudwatch.put_metric_data(
+    Namespace='Healthcare/AI',
+    MetricData=[
+        {
+            'MetricName': 'ModelInferenceLatency',
+            'Value': 150.5,  # milliseconds
+            'Unit': 'Milliseconds',
+            'Timestamp': datetime.utcnow(),
+            'Dimensions': [
+                {'Name': 'ModelName', 'Value': 'ecg-classifier'},
+                {'Name': 'ModelVersion', 'Value': 'v1.2'}
+            ]
+        },
+        {
+            'MetricName': 'PredictionAccuracy',
+            'Value': 0.94,
+            'Unit': 'None',
+            'Dimensions': [
+                {'Name': 'ModelName', 'Value': 'ecg-classifier'}
+            ]
+        }
+    ]
+)
+
+# Create alarm for high latency
+cloudwatch.put_metric_alarm(
+    AlarmName='HighModelLatency',
+    ComparisonOperator='GreaterThanThreshold',
+    EvaluationPeriods=2,
+    MetricName='ModelInferenceLatency',
+    Namespace='Healthcare/AI',
+    Period=300,
+    Statistic='Average',
+    Threshold=500.0,  # Alert if latency > 500ms
+    ActionsEnabled=True,
+    AlarmActions=['arn:aws:sns:us-east-1:123456789012:oncall-alerts']
+)
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Summary and Key Takeaways</h2>
+                <ul>
+                    <li><strong>Cloud enables scalable, cost-effective AI</strong> without upfront hardware investment</li>
+                    <li><strong>All major providers offer HIPAA-compliant services</strong> (AWS, Azure, GCP)</li>
+                    <li><strong>Shared responsibility model:</strong> Provider secures infrastructure, you secure your data/apps</li>
+                    <li><strong>Managed ML services</strong> (SageMaker, Azure ML, Vertex AI) accelerate development</li>
+                    <li><strong>Cost optimization is critical:</strong> Use spot instances, auto-scaling, tiered storage</li>
+                    <li><strong>Production deployment requires:</strong> HA architecture, monitoring, CI/CD</li>
+                    <li><strong>Always verify HIPAA eligibility</strong> of services and enable encryption</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>Next Steps:</strong> In Lecture 2.5, we'll explore <strong>Edge Computing</strong> for real-time healthcare AI applications at the point of care.
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <a href="https://mod3-index.vercel.app/" class="btn">← Back to Module Index</a>
+                <a href="#" class="btn">Next Lecture: Edge Computing →</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>CAILP Module 3: AI Technology Deep Dive & Data Science</p>
+            <p>Lecture 2.4: Cloud Computing for Healthcare AI</p>
+        </div>
+    </div>
+</body>
+</html>
